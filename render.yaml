@@ -1,0 +1,35 @@
+﻿services:
+  frontend:
+    type: static
+    name: smart-frontend
+    env: node
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    repo: .
+    branch: main
+    envVars:
+      - key: VITE_GOOGLE_MAPS_API_KEY
+        value: ${VITE_GOOGLE_MAPS_API_KEY}
+      - key: VITE_BACKEND_URL
+        value: ${VITE_BACKEND_URL}
+  backend:
+    type: web
+    name: smart-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    repo: .
+    branch: main
+    envVars:
+      - key: MONGO_URI
+        value: ${MONGO_URI}
+      - key: EMAIL_USER
+        value: ${EMAIL_USER}
+      - key: EMAIL_PASS
+        value: ${EMAIL_PASS}
+      - key: MAPS_API_KEY
+        value: ${MAPS_API_KEY}
+      - key: JWT_SECRET
+        value: ${JWT_SECRET}
+      - key: UPLOAD_DIR
+        value: uploads
